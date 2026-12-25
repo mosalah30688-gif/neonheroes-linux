@@ -17,7 +17,7 @@ import sys
 import json
 
 from PySide6.QtCore import Qt, QUrl, QSettings, QStandardPaths, QSize
-from PySide6.QtGui import QIcon, QPixmap, QDesktopServices, QFont
+from PySide6.QtGui import QIcon, QPixmap, QDesktopServices, QFont, QColor
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QStackedWidget, QFrame, QScrollArea, QGridLayout,
@@ -117,7 +117,8 @@ def stage_code(lid):
 
 STYLES = """
 QWidget { font-family: 'Noto Sans Arabic', 'Segoe UI', 'DejaVu Sans', sans-serif; color: #e2e8f0; }
-QMainWindow, #central { background: #070d1d; }
+QMainWindow, #central, #pageInner, QStackedWidget { background: #070d1d; }
+QScrollArea { background: #070d1d; }
 #sidebar { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0d1b33, stop:1 #070d1d); border-left: 1px solid #1e3a5f; }
 #appTitleAr { font-size: 21px; font-weight: 800; color: #f8fafc; }
 #appTitleEn { font-size: 10px; font-weight: 700; color: #38bdf8; letter-spacing: 2px; }
@@ -226,6 +227,7 @@ class MainWindow(QMainWindow):
         sl.addWidget(stamp_lbl)
         ver_lbl = QLabel(f"{APP_NAME_EN} v{APP_VERSION} • {GAME_VERSION}")
         ver_lbl.setObjectName("kvK")
+        ver_lbl.setWordWrap(True)
         sl.addWidget(ver_lbl)
         root.addWidget(side)
         self.sidebar = side
@@ -256,7 +258,7 @@ class MainWindow(QMainWindow):
         self.show_page("home")
         self.resize(1280, 800)
         last = int(self.settings.value("lastLevel", 1) or 1)
-        self.continue_btn.setText(f"▶  متابعة اللعب  ({stage_code(last)})")
+        self.continue_btn.setText(f"متابعة اللعب  ({stage_code(last)})")
 
     # ---------------------------------------------------------------- web setup
     def _init_web(self):
@@ -345,7 +347,7 @@ class MainWindow(QMainWindow):
         self.settings.setValue("lastLevel", lid)
         w = WORLDS[(lid - 1) // 4]
         self.game_title.setText(f"{stage_code(lid)} — {w['stages'][(lid - 1) % 4]} • {w['ar']}")
-        self.continue_btn.setText(f"▶  متابعة اللعب  ({stage_code(lid)})")
+        self.continue_btn.setText(f"متابعة اللعب  ({stage_code(lid)})")
         for b in self.nav_btns.values():
             b.setChecked(False)
         self.stack.setCurrentWidget(self.game_page)
@@ -356,10 +358,10 @@ class MainWindow(QMainWindow):
 
     # ---------------------------------------------------------------- home page
     def _make_home(self):
-        page = QWidget()
+        page = QWidget(objectName="pageInner")
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        inner = QWidget()
+        inner = QWidget(objectName="pageInner")
         lay = QVBoxLayout(inner)
         lay.setContentsMargins(28, 26, 28, 28)
         lay.setSpacing(22)
@@ -382,14 +384,14 @@ class MainWindow(QMainWindow):
         hl.addWidget(tag)
         chips = QHBoxLayout()
         chips.setSpacing(8)
-        for txt in ["🗺️  8 عوالم", "🎮  32 مرحلة", "🦸  4 أبطال", "🔫  30+ سلاحًا", "👑  8 زعماء"]:
+        for txt in ["8 عوالم", "32 مرحلة", "4 أبطال", "30+ سلاحًا", "8 زعماء"]:
             c = QLabel(txt, objectName="chip")
             chips.addWidget(c)
         chips.addStretch(1)
         hl.addLayout(chips)
         btns = QHBoxLayout()
         btns.setSpacing(12)
-        self.continue_btn = QPushButton("▶  متابعة اللعب  (1-1)")
+        self.continue_btn = QPushButton("متابعة اللعب  (1-1)")
         self.continue_btn.setObjectName("primaryBtn")
         self.continue_btn.setIcon(svg_icon("play.svg", 22))
         self.continue_btn.setIconSize(QSize(22, 22))
@@ -410,7 +412,7 @@ class MainWindow(QMainWindow):
         strip_scroll = QScrollArea()
         strip_scroll.setWidgetResizable(True)
         strip_scroll.setFixedHeight(168)
-        strip = QWidget()
+        strip = QWidget(objectName="pageInner")
         srow = QHBoxLayout(strip)
         srow.setContentsMargins(2, 6, 2, 6)
         srow.setSpacing(14)
@@ -446,10 +448,10 @@ class MainWindow(QMainWindow):
 
     # ---------------------------------------------------------------- worlds page
     def _make_worlds(self):
-        page = QWidget()
+        page = QWidget(objectName="pageInner")
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        inner = QWidget()
+        inner = QWidget(objectName="pageInner")
         lay = QVBoxLayout(inner)
         lay.setContentsMargins(28, 26, 28, 28)
         lay.setSpacing(18)
@@ -505,7 +507,7 @@ class MainWindow(QMainWindow):
 
     # ---------------------------------------------------------------- game page
     def _make_game_page(self):
-        page = QWidget()
+        page = QWidget(objectName="pageInner")
         lay = QVBoxLayout(page)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
@@ -549,10 +551,10 @@ class MainWindow(QMainWindow):
 
     # ---------------------------------------------------------------- about page
     def _make_about(self):
-        page = QWidget()
+        page = QWidget(objectName="pageInner")
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        inner = QWidget()
+        inner = QWidget(objectName="pageInner")
         lay = QVBoxLayout(inner)
         lay.setContentsMargins(28, 26, 28, 28)
         lay.setSpacing(18)
