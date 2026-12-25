@@ -7,6 +7,8 @@ python3 -m PyInstaller --noconfirm neonheroes.spec
 
 mkdir -p AppDir/usr/bin AppDir/usr/share/icons/hicolor/256x256/apps AppDir/usr/share/applications
 cp -r dist/NeonHeroesSaga/. AppDir/usr/bin/
+rm -f AppDir/usr/bin/_internal/PySide6/Qt/resources/qtwebengine_devtools_resources.pak || true
+rm -rf AppDir/usr/bin/_internal/PySide6/Qt/translations AppDir/usr/bin/_internal/PySide6/Qt/qml || true
 
 # icon: render svg -> png via Qt offscreen
 python3 - <<'PYEOF'
