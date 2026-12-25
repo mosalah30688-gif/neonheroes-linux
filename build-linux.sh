@@ -20,9 +20,11 @@ try:
     from PySide6.QtGui import QPixmap, QPainter
     from PySide6.QtWidgets import QApplication
     _app = QApplication([])
-    r = QSvgRenderer("assets/logo.svg")
-    pix = QPixmap(256, 256); pix.fill(Qt.transparent)
-    p = QPainter(pix); r.render(p); p.end()
+    pix = QPixmap("assets/icon-256.png")
+    if pix.isNull():
+        r = QSvgRenderer("assets/logo.svg")
+        pix = QPixmap(256, 256); pix.fill(Qt.transparent)
+        p = QPainter(pix); r.render(p); p.end()
     pix.save("AppDir/usr/share/icons/hicolor/256x256/apps/neonheroes-saga.png")
     pix.save("AppDir/neonheroes-saga.png")
     print("icon rendered")
