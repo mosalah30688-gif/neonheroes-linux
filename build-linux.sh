@@ -16,6 +16,8 @@ try:
     from PySide6.QtSvg import QSvgRenderer
     from PySide6.QtCore import Qt
     from PySide6.QtGui import QPixmap, QPainter
+    from PySide6.QtWidgets import QApplication
+    _app = QApplication([])
     r = QSvgRenderer("assets/logo.svg")
     pix = QPixmap(256, 256); pix.fill(Qt.transparent)
     p = QPainter(pix); r.render(p); p.end()
